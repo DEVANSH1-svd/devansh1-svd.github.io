@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devansh Saini — Backend &amp; AI Software Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Devansh Saini, a Backend and AI Software Engineer specializing in Python, FastAPI, PostgreSQL, Docker Compose, LangGraph, and production LLM pipelines."
+  />
+  <meta name="theme-color" content="#070a0d" />
+  <meta property="og:title" content="Devansh Saini — Backend &amp; AI Software Engineer" />
+  <meta
+    property="og:description"
+    content="Backend systems &amp; AI pipelines, engineered to hold under load. FastAPI, PostgreSQL, Docker, LangGraph, OpenRouter."
+  />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient studio atmosphere (no grid lines or particle mesh) -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--teal"></div>
+    <div class="ambient-orb ambient-orb--amber"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <!-- Custom pointer halo (desktop fine-pointer only) -->
+  <div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
+
+  <!-- Minimal futuristic preloader -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading portfolio">
+    <div class="preloader-inner">
+      <div class="preloader-orb" aria-hidden="true">
+        <span class="preloader-ring"></span>
+        <span class="preloader-core"></span>
+      </div>
+      <p class="preloader-wordmark">devansh.saini</p>
+      <div class="preloader-track" aria-hidden="true">
+        <div class="preloader-sweep"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top scroll progress rail -->
+  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Devansh Saini Home">
+        <span class="brand-bracket">[</span>DS<span class="brand-bracket">]</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#focus" data-nav="focus">Focus</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#sandbox" data-nav="sandbox">Sandbox</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#certs" data-nav="certs">Certs</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cmd-trigger"
+          id="cmdTrigger"
+          aria-label="Open command palette"
+          title="Command palette (Ctrl+K or ⌘K)"
+        >
+          <span class="cmd-trigger-label">Menu</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="Toggle color theme"
+          title="Switch light / dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm header-cta">Hire me</a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
+      <a href="#about"><span>01</span> About</a>
+      <a href="#focus"><span>02</span> Focus</a>
+      <a href="#work"><span>03</span> Selected work</a>
+      <a href="#sandbox"><span>04</span> Live sandbox</a>
+      <a href="#skills"><span>05</span> Skills &amp; tools</a>
+      <a href="#experience"><span>06</span> Experience</a>
+      <a href="#certs"><span>07</span> Certifications</a>
+      <a href="#contact"><span>08</span> Contact</a>
+      <div class="mobile-drawer-footer">
+        <a href="./devansh_resume_v2.pdf" download="Devansh_Saini_Resume.pdf" class="btn btn-outline btn-full">Download resume</a>
+        <a href="#contact" class="btn btn-primary btn-full">Get in touch</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            Roorkee, India &middot; B.Tech CSE '27
+          </p>
+
+          <h1 class="hero-title">
+            <span class="hero-title-first">Devansh</span>
+            <span class="hero-title-last">Saini</span>
+          </h1>
+
+          <p class="hero-tagline">
+            Backend systems &amp; AI pipelines, <em>engineered to hold under load.</em>
+          </p>
+
+          <div class="hero-typed" aria-live="polite">
+            <span class="hero-typed-prompt" aria-hidden="true">&gt;</span>
+            <span class="hero-typed-text" id="typedText">Backend — FastAPI, REST APIs, JWT auth, rate limiting</span>
+            <span class="hero-typed-cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-stack-line">
+            Python &middot; FastAPI &middot; PostgreSQL &middot; Docker Compose &middot; LangGraph &middot; OpenRouter &middot; Inngest
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">View work</a>
+            <a href="#contact" class="btn btn-outline">Get in touch</a>
+            <a href="./devansh_resume_v2.pdf" download="Devansh_Saini_Resume.pdf" class="btn btn-ghost">Resume PDF</a>
+          </div>
+
+          <div class="hero-socials" aria-label="Developer profiles">
+            <a href="https://github.com/DEVANSH1-svd" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/devansh-saini-0b7442241" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://codeforces.com/profile/jojo01" target="_blank" rel="noopener noreferrer">Codeforces ↗</a>
+            <a href="https://www.codechef.com/users/soon_score_86" target="_blank" rel="noopener noreferrer">CodeChef ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <div class="hero-artifact" id="heroArtifact">
+            <div class="hero-optical-ring hero-optical-ring--outer" aria-hidden="true"></div>
+            <div class="hero-optical-ring hero-optical-ring--inner" aria-hidden="true"></div>
+            <figure class="hero-image-frame">
+              <img
+                src="./assets/hero-core.jpg"
+                alt="Sculpted obsidian glass and brushed titanium monolith representing resilient backend and AI systems"
+                width="1024"
+                height="1024"
+                loading="eager"
+              />
+            </figure>
+            <div class="hero-caption-chip">
+              <span class="chip-mono">BACKEND &middot; AI ENGINEERING</span>
+              <span class="chip-sub">FlyRank.ai &amp; Visao Alum</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span>scroll</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7"></path>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ==================== 01. ABOUT ==================== -->
+    <section class="section reveal" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">01.</span>
+          <h2 class="section-title">About <em>me</em></h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-meta">Profile</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-prose">
+            <p class="lead-copy">
+              I'm a backend and AI engineering-focused B.Tech Computer Science student at
+              <strong>COER University, Roorkee</strong>, passionate about building software systems
+              that stay predictable under real-world traffic, messy inputs, and unreliable external APIs.
+            </p>
+            <p>
+              Over two internships — as a Backend AI Engineering Intern at <strong>FlyRank.ai</strong>
+              and a Software Engineering Intern at <strong>Visao Solutions</strong> — I shipped systems
+              spanning FastAPI REST design, PostgreSQL on Docker Compose, Supabase JWT &amp; hashed
+              per-tenant API-key authentication, web scraping pipelines, and background job orchestration
+              with Inngest.
+            </p>
+            <p>
+              When working with LLMs, I treat them like real production dependencies: prompt versioning,
+              strict Pydantic schema validation, repair-and-retry loops, quarantine logging for
+              malformed outputs, and per-call cost tracking.
+            </p>
+            <p>
+              Outside backend engineering, I sharpen problem-solving through competitive programming on
+              Codeforces and CodeChef, attended the <strong>Inter IIT Competitive Programming Conclave (IICPC)</strong>,
+              and explored robotics at the <strong>IIT Mandi Drone Technology Bootcamp</strong>.
+            </p>
+
+            <div class="about-tags-group">
+              <span class="micro-label">Core disciplines</span>
+              <div class="chip-row">
+                <span class="tag-chip">API Architecture</span>
+                <span class="tag-chip">LLM Pipelines</span>
+                <span class="tag-chip">Multi-Tenant Systems</span>
+                <span class="tag-chip">Async Background Jobs</span>
+                <span class="tag-chip">Competitive Programming</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-aside">
+            <div class="glass-card identity-card">
+              <div class="identity-top">
+                <span class="micro-label">System brief</span>
+                <span class="identity-code">v2.2026</span>
+              </div>
+              <dl class="identity-list">
+                <div>
+                  <dt>Focus</dt>
+                  <dd>Backend &amp; AI Engineering</dd>
+                </div>
+                <div>
+                  <dt>Primary stack</dt>
+                  <dd>Python &middot; FastAPI &middot; PostgreSQL</dd>
+                </div>
+                <div>
+                  <dt>Education</dt>
+                  <dd>B.Tech CSE, COER University</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd>Roorkee, Uttarakhand, India</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="stats-grid">
+              <div class="glass-card stat-card stat-card--teal">
+                <span class="stat-value">2</span>
+                <span class="stat-label">Engineering internships<br />(FlyRank.ai &amp; Visao)</span>
+              </div>
+              <div class="glass-card stat-card stat-card--amber">
+                <span class="stat-value">3</span>
+                <span class="stat-label">Core backend &amp; AI<br />systems engineered</span>
+              </div>
+              <div class="glass-card stat-card stat-card--ice">
+                <span class="stat-value">3</span>
+                <span class="stat-label">Verified certifications<br />(Tata, IICPC, IIT Mandi)</span>
+              </div>
+              <div class="glass-card stat-card stat-card--neutral">
+                <span class="stat-value">'27</span>
+                <span class="stat-label">B.Tech CSE graduation<br />CGPA 7.05 / 10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02. FOCUS ==================== -->
+    <section class="section reveal" id="focus">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">02.</span>
+          <h2 class="section-title">Engineering <em>focus</em></h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-meta">4 domains</span>
+        </div>
+
+        <div class="focus-grid">
+          <article class="glass-card focus-card">
+            <span class="focus-index">01</span>
+            <h3>Backend &amp; API Architecture</h3>
+            <p>
+              Structured FastAPI services engineered around clear boundaries, defensive input validation,
+              authentication, and idempotency.
+            </p>
+            <ul class="check-list">
+              <li>RESTful CRUD APIs with dependency injection</li>
+              <li>Supabase JWT &amp; hashed per-tenant API-key auth</li>
+              <li>Custom token-bucket rate limiting &amp; CORS policies</li>
+              <li>Honeypot spam checks, size limits &amp; idempotency</li>
+            </ul>
+          </article>
+
+          <article class="glass-card focus-card">
+            <span class="focus-index">02</span>
+            <h3>LLM &amp; Agentic Pipelines</h3>
+            <p>
+              Turning probabilistic language models into dependable backend workflows using strict
+              schemas, observability, and human-in-the-loop controls.
+            </p>
+            <ul class="check-list">
+              <li>LangGraph &amp; LangChain multi-step agent workflows</li>
+              <li>OpenRouter / OpenAI SDK integration with prompt versioning</li>
+              <li>Pydantic output validation with repair-and-retry loops</li>
+              <li>Quarantine logging &amp; per-request token cost tracking</li>
+            </ul>
+          </article>
+
+          <article class="glass-card focus-card">
+            <span class="focus-index">03</span>
+            <h3>Async Jobs &amp; Document Engines</h3>
+            <p>
+              Decoupling slow or scheduled work behind non-blocking HTTP 202 endpoints, reliable retries,
+              and crisp server-rendered reports.
+            </p>
+            <ul class="check-list">
+              <li>Inngest background jobs with status tracking &amp; retries</li>
+              <li>Cron-scheduled automated report pipelines</li>
+              <li>Idempotent PDF generation via Jinja2 &amp; Playwright</li>
+              <li>SQL aggregation &amp; background email alert logging</li>
+            </ul>
+          </article>
+
+          <article class="glass-card focus-card">
+            <span class="focus-index">04</span>
+            <h3>Data, Scraping &amp; Containers</h3>
+            <p>
+              Reproducible local-to-production environments, resilient data ingestion pipelines, and
+              disciplined debugging and test verification.
+            </p>
+            <ul class="check-list">
+              <li>PostgreSQL &amp; SQLite schema design and querying</li>
+              <li>Docker &amp; Docker Compose multi-service setups</li>
+              <li>Retry-hardened web scraping with encoding handling</li>
+              <li>Automated verification &amp; defect checks with pytest</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. SELECTED WORK ==================== -->
+    <section class="section reveal" id="work">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">03.</span>
+          <h2 class="section-title">Selected <em>work</em></h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-meta" id="workCountLabel">3 featured</span>
+        </div>
+
+        <!-- Project selector tabs -->
+        <div class="deck-tabs" role="tablist" aria-label="Featured projects" id="deckTabs"></div>
+
+        <!-- Active Showcase Card -->
+        <div class="glass-card work-deck" id="workDeck" tabindex="0" aria-roledescription="carousel" aria-label="Project showcase">
+          <div class="work-stage">
+            <div class="stage-toolbar">
+              <div class="segmented" role="tablist" aria-label="Project view mode">
+                <button type="button" class="seg-btn is-active" id="modeVisualBtn" role="tab" aria-selected="true" data-mode="visual">Visual</button>
+                <button type="button" class="seg-btn" id="modeArchBtn" role="tab" aria-selected="false" data-mode="arch">Architecture</button>
+              </div>
+              <span class="stage-label" id="stageLabel">System visual</span>
+            </div>
+
+            <!-- Visual panel -->
+            <div class="stage-panel is-active" id="stageVisual">
+              <div class="visual-frame">
+                <img class="project-slide-img is-active" data-slide="0" src="./assets/proj-agent.jpg" alt="AI Code Review Agent architectural visual" width="1280" height="720" loading="eager" />
+                <img class="project-slide-img" data-slide="1" src="./assets/proj-widget.jpg" alt="Embeddable Widget and Lead-Capture Platform architectural visual" width="1280" height="720" loading="eager" />
+                <img class="project-slide-img" data-slide="2" src="./assets/proj-taskforge.jpg" alt="TaskForge AI-Enriched Task Management API architectural visual" width="1280" height="720" loading="eager" />
+                <div class="visual-overlay">
+                  <span class="visual-badge" id="projectStatusBadge">IN PROGRESS</span>
+                  <span class="visual-repo" id="projectRepoLabel">github.com/DEVANSH1-svd/ai-code-review-agent</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Architecture panel -->
+            <div class="stage-panel" id="stageArch">
+              <div class="arch-canvas">
+                <div class="arch-flow" id="archFlow"></div>
+                <div class="arch-inspector" id="archInspector">
+                  <span class="micro-label">Layer detail</span>
+                  <p id="archInspectorText">Select any stage above to inspect its implementation details.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-details">
+            <div class="work-details-head">
+              <div class="status-line">
+                <span class="status-dot" id="projectStatusDot" aria-hidden="true"></span>
+                <span class="status-text" id="projectStatusText">In progress</span>
+                <span class="status-sep">&middot;</span>
+                <span class="status-meta" id="projectContext">Personal project</span>
+              </div>
+              <h3 class="work-title" id="projectTitle">AI Code Review Agent</h3>
+              <p class="work-subtitle" id="projectSubtitle">Automated PR bug &amp; security review with human approval</p>
+            </div>
+
+            <p class="work-description" id="projectDescription"></p>
+
+            <ul class="work-highlights" id="projectHighlights"></ul>
+
+            <div class="work-stack-block">
+              <span class="micro-label" id="projectStackLabel">Planned stack</span>
+              <div class="chip-row" id="projectStack"></div>
+            </div>
+
+            <div class="work-cta-row">
+              <a id="projectGithubLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                View on GitHub ↗
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" id="toggleArchQuick">
+                Inspect flow
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deck Footer Controls (mirrors reference 01 / 03 + arrows) -->
+        <div class="deck-controls">
+          <div class="deck-progress">
+            <span class="counter" id="workCounter">01 / 03</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="workProgressFill"></div>
+            </div>
+          </div>
+          <div class="arrow-controls">
+            <button type="button" class="circle-btn" id="workPrev" aria-label="Previous project">←</button>
+            <button type="button" class="circle-btn" id="workNext" aria-label="Next project">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04. LIVE ARCHITECTURE SANDBOX ==================== -->
+    <section class="section reveal" id="sandbox">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">04.</span>
+          <h2 class="section-title">Interactive <em>sandbox</em></h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-meta">Live demo</span>
+        </div>
+
+        <p class="section-intro">
+          A lightweight client-side simulation of two backend engineering patterns I implemented
+          across my FastAPI projects — test them directly below.
+        </p>
+
+        <div class="glass-card sandbox-shell">
+          <div class="sandbox-tabs" role="tablist" aria-label="Simulation modes">
+            <button type="button" class="sandbox-tab is-active" id="tabRateLimiter" role="tab" aria-selected="true" data-sim="limiter">
+              <span class="tab-idx">A</span> Token-Bucket Rate Limiter
+            </button>
+            <button type="button" class="sandbox-tab" id="tabLlmPipeline" role="tab" aria-selected="false" data-sim="pipeline">
+              <span class="tab-idx">B</span> LLM Enrichment Pipeline
+            </button>
+          </div>
+
+          <!-- Sim A: Token-Bucket Rate Limiter -->
+          <div class="sandbox-pane is-active" id="paneLimiter">
+            <div class="sim-grid">
+              <div class="sim-visual">
+                <div class="sim-top-row">
+                  <span class="micro-label">Tenant bucket state</span>
+                  <span class="sim-readout" id="bucketReadout">5 / 5 tokens</span>
+                </div>
+
+                <div class="bucket-slots" id="bucketSlots" aria-label="Available rate limit tokens"></div>
+
+                <div class="sim-sliders">
+                  <label class="range-control">
+                    <span>Capacity <strong id="capVal">5</strong></span>
+                    <input type="range" id="capSlider" min="3" max="10" value="5" />
+                  </label>
+                  <label class="range-control">
+                    <span>Refill <strong id="refillVal">1.0/s</strong></span>
+                    <input type="range" id="refillSlider" min="5" max="25" value="10" />
+                  </label>
+                </div>
+
+                <div class="sim-btn-row">
+                  <button type="button" class="btn btn-primary btn-sm" id="sendOneBtn">Send request</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="sendBurstBtn">Send burst (&times;6)</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="resetLimiterBtn">Reset</button>
+                </div>
+              </div>
+
+              <div class="sim-log-box">
+                <div class="sim-top-row">
+                  <span class="micro-label">Response trace</span>
+                  <span class="sim-stats" id="limiterStats">200: 0 &middot; 429: 0</span>
+                </div>
+                <div class="trace-log" id="limiterLog" role="log" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sim B: LLM Enrichment Pipeline -->
+          <div class="sandbox-pane" id="panePipeline">
+            <div class="sim-grid sim-grid--pipeline">
+              <div class="sim-visual">
+                <div class="sim-top-row">
+                  <span class="micro-label">Sample payload</span>
+                  <span class="sim-readout">prompt: v2.1</span>
+                </div>
+
+                <div class="payload-pills" role="radiogroup" aria-label="Choose sample LLM payload">
+                  <button type="button" class="payload-pill is-selected" data-case="valid">Clean JSON output</button>
+                  <button type="button" class="payload-pill" data-case="repair">Recoverable schema drift</button>
+                  <button type="button" class="payload-pill" data-case="quarantine">Malformed response</button>
+                </div>
+
+                <div class="pipeline-steps" id="pipelineSteps">
+                  <div class="pipe-node" data-step="0"><span>01</span> Prompt v2.1</div>
+                  <div class="pipe-node" data-step="1"><span>02</span> OpenRouter</div>
+                  <div class="pipe-node" data-step="2"><span>03</span> Pydantic Check</div>
+                  <div class="pipe-node" data-step="3"><span>04</span> Repair / Retry</div>
+                  <div class="pipe-node" data-step="4"><span>05</span> Sink &amp; Cost Log</div>
+                </div>
+
+                <div class="sim-btn-row">
+                  <button type="button" class="btn btn-primary btn-sm" id="runPipelineBtn">Run pipeline</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="resetPipelineBtn">Clear trace</button>
+                </div>
+              </div>
+
+              <div class="sim-log-box">
+                <div class="sim-top-row">
+                  <span class="micro-label">Execution log</span>
+                  <span class="sim-stats" id="pipelineStatus">idle</span>
+                </div>
+                <div class="trace-log" id="pipelineLog" role="log" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05. SKILLS & TOOLS ==================== -->
+    <section class="section reveal" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">05.</span>
+          <h2 class="section-title">Skills &amp; <em>tools</em></h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <label class="skill-search-wrap" aria-label="Filter skills">
+            <input type="search" id="skillSearch" class="skill-search" placeholder="Filter skills…" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 06. EXPERIENCE & EDUCATION ==================== -->
+    <section class="section reveal" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">06.</span>
+          <h2 class="section-title">Professional <em>experience</em></h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-meta">2026</span>
+        </div>
+
+        <!-- Horizontal track inspired by reference timeline -->
+        <div class="timeline-track" aria-hidden="true">
+          <div class="timeline-line"></div>
+          <div class="timeline-stops" id="timelineStops"></div>
+        </div>
+
+        <div class="experience-deck" id="experienceDeck"></div>
+
+        <div class="deck-controls">
+          <div class="deck-progress">
+            <span class="counter" id="expCounter">01 / 02</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="expProgressFill"></div>
+            </div>
+          </div>
+          <div class="arrow-controls">
+            <button type="button" class="circle-btn" id="expPrev" aria-label="Previous role">←</button>
+            <button type="button" class="circle-btn" id="expNext" aria-label="Next role">→</button>
+          </div>
+        </div>
+
+        <!-- Education block -->
+        <div class="education-block">
+          <span class="micro-label">Education</span>
+          <div class="glass-card edu-row">
+            <div class="edu-main">
+              <h3>B.Tech in Computer Science and Engineering</h3>
+              <p>COER University, Roorkee</p>
+            </div>
+            <div class="edu-meta">
+              <span class="edu-date">Jul 2023 – Jun 2027</span>
+              <span class="edu-gpa">CGPA: 7.05 / 10</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 07. CERTIFICATIONS ==================== -->
+    <section class="section reveal" id="certs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">07.</span>
+          <h2 class="section-title">Verified <em>certifications</em></h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-meta">3 credentials</span>
+        </div>
+
+        <div class="certs-grid">
+          <article class="glass-card cert-card">
+            <div class="cert-top">
+              <span class="cert-year">May 2026</span>
+              <span class="cert-org-badge">Industry</span>
+            </div>
+            <h3>GenAI Powered Data Analytics Job Simulation</h3>
+            <p class="cert-issuer">Tata &middot; Forage</p>
+            <a
+              href="https://drive.google.com/file/d/1L_audQpmJYEsFE3v2tavOm8Wokmdd0w2/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-link"
+            >
+              View certificate ↗
+            </a>
+          </article>
+
+          <article class="glass-card cert-card">
+            <div class="cert-top">
+              <span class="cert-year">2025</span>
+              <span class="cert-org-badge">IIT Mandi</span>
+            </div>
+            <h3>Bootcamp on Drone Technology</h3>
+            <p class="cert-issuer">Centre for AI and Robotics, IIT Mandi</p>
+            <a
+              href="https://drive.google.com/file/d/13geU5ta66dIEexy6p9g4bYjlOyU2LwbO/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-link"
+            >
+              View certificate ↗
+            </a>
+          </article>
+
+          <article class="glass-card cert-card">
+            <div class="cert-top">
+              <span class="cert-year">2024</span>
+              <span class="cert-org-badge">Competitive</span>
+            </div>
+            <h3>Inter IIT Competitive Programming Conclave (IICPC)</h3>
+            <p class="cert-issuer">Summer Camp</p>
+            <a
+              href="https://drive.google.com/file/d/1NgbEtx5Pp1jv2JenytSebJyjK0QRuXYL/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-link"
+            >
+              View certificate ↗
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 08. CONTACT ==================== -->
+    <section class="section contact-section reveal" id="contact">
+      <div class="container contact-wrap">
+        <span class="section-num">08.</span>
+        <h2 class="contact-title">Get in <em>touch</em></h2>
+        <p class="contact-sub">
+          Open to backend &amp; AI engineering internships, freelance API builds, and full-time roles —
+          remote or on-site in India.
+        </p>
+
+        <div class="contact-actions">
+          <a href="mailto:devanshsaini035@gmail.com" class="btn btn-primary">Email me</a>
+          <button type="button" class="btn btn-outline" id="copyEmailBtn">Copy email</button>
+          <a href="tel:+917500341148" class="btn btn-outline">+91-7500341148</a>
+          <a href="https://www.linkedin.com/in/devansh-saini-0b7442241" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn ↗</a>
+          <a href="https://github.com/DEVANSH1-svd" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub ↗</a>
+          <a href="https://codeforces.com/profile/jojo01" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Codeforces ↗</a>
+          <a href="https://www.codechef.com/users/soon_score_86" target="_blank" rel="noopener noreferrer" class="btn btn-outline">CodeChef ↗</a>
+        </div>
+
+        <div class="resume-block" id="resume">
+          <span class="micro-label">Resume</span>
+          <a href="./devansh_resume_v2.pdf" download="Devansh_Saini_Resume.pdf" class="btn btn-teal-outline">
+            Download resume (PDF)
+          </a>
+        </div>
+
+        <p class="contact-handle">devanshsaini035@gmail.com &middot; Roorkee, India</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-rule" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Devansh Saini &middot; Built with precision in Roorkee, India</p>
+      <p class="footer-hint">Press <kbd>⌘K</kbd> or <kbd>Ctrl+K</kbd> to navigate</p>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-labelledby="cmdDialogTitle">
+      <div class="cmd-input-row">
+        <span class="cmd-search-icon" aria-hidden="true">&gt;</span>
+        <input
+          type="text"
+          id="cmdInput"
+          placeholder="Jump to section, project, link, or toggle theme…"
+          autocomplete="off"
+          aria-label="Command palette search"
+        />
+        <span id="cmdDialogTitle" class="sr-only">Command palette</span>
+        <button type="button" class="cmd-esc" id="cmdClose">ESC</button>
+      </div>
+      <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
